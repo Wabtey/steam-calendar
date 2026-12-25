@@ -16,7 +16,7 @@ this program monitors your steam account online and create event in a local cale
 
 ## Quickstart
 
-- create the `.env` file at the root of the project and include your [steam api key](https://steamcommunity.com/dev/apikey)
+- create the `.env` file at the root of the project and include your [steam api key](https://steamcommunity.com/dev/apikey) and [steam 64 id](https://steamid.xyz/)
   - `cp .example.env .env`
   
   ```toml
