@@ -1,5 +1,9 @@
 # Add your (steam) game sessions to your calendar
 
+[![v0.1.1](https://img.shields.io/badge/v0.1.1-gray?style=flat&logo=github&logoColor=181717&link=https://github.com/Wabtey/steam-calendar/releases/tag/v0.1.1)](https://github.com/Wabtey/steam-calendar/releases/tag/v0.1.1)
+[![GPL](https://img.shields.io/badge/license-GPL-blue.svg)](https://github.com/Wabtey/steam-calendar#license)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
+
 <!-- DOC: License it -->
 <!-- DOC: Code coverage -->
 
@@ -16,8 +20,7 @@ this program monitors your steam account online and create event in a local cale
 
 ## Quickstart
 
-- create the `.env` file at the root of the project and include your [steam api key](https://steamcommunity.com/dev/apikey)
-
+- create the `.env` file at the root of the project and include your [steam api key](https://steamcommunity.com/dev/apikey) and [steam 64 id](https://steamid.xyz/)
   - `cp .example.env .env`
 
   ```toml
