@@ -1,5 +1,6 @@
 [package]
 name = "steam-calendar"
+repository = "https://github.com/Wabtey/steam-calendar"
 version = "0.1.0"
 edition = "2024"
 
@@ -18,3 +19,8 @@ chrono-tz = "0.10"
 dotenv = "0.15"
 serde_json = "1.0"
 serde = { version = "1.0", features = ["derive"] }
+
+# The profile that 'dist' will build with
+[profile.dist]
+inherits = "release"
+lto = "thin"
