@@ -1,0 +1,48 @@
+11:44:03: Started playing at Subnautica: Below Zero
+Next update: 11:45:03
+Next update: 11:46:03
+Next update: 11:47:04
+Next update: 11:48:04
+Next update: 11:49:05
+Next update: 11:50:05
+Next update: 11:51:05
+Next update: 11:52:06
+Next update: 11:53:06
+Next update: 11:54:06
+API request failed: error sending request for url (https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/?key=xx&steamids=76561198261850971)
+Next update: 14:03:43
+14:03:44: Stopped playing at Subnautica: Below Zero (for 2h 19m 40s)
+Next update: 14:04:44
+Next update: 14:05:45
+Next update: 14:06:45
+Next update: 14:07:45
+Next update: 14:08:46
+Next update: 14:09:46
+Next update: 14:10:46
+Next update: 14:11:47
+Next update: 14:12:47
+Next update: 14:13:47
+Next update: 14:14:47
+Next update: 14:15:48
+Next update: 14:16:48
+22:23:03: Started playing at Subnautica 2
+Next update: 22:24:03
+JSON parsing error
+22:24:04: Stopped playing at Subnautica 2 (for 1m 0s)
+Next update: 22:25:04
+22:25:05: Started playing at Subnautica 2
+Next update: 22:26:05
+JSON parsing error
+22:26:05: Stopped playing at Subnautica 2 (for 1m 0s)
+Next update: 22:27:06
+22:27:06: Started playing at Subnautica 2
+Next update: 22:28:06
+Next update: 22:29:06
+Next update: 22:30:07
+Next update: 22:31:07
+Next update: 22:32:07
+Next update: 22:33:07
+JSON parsing error
+22:33:08: Stopped playing at Subnautica 2 (for 6m 1s)
+Next update: 22:34:08
+

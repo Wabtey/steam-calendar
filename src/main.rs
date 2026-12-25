@@ -32,7 +32,7 @@ pub struct Config {
 pub struct CalDAV {
     pub provider: String,
     pub username: String,
-    /// FIXME: storing the password here doesn't seems right for some reason
+    /// FIXME: security - storing the password here doesn't seems right for some reason
     pub password: String,
 }
 
@@ -74,7 +74,8 @@ async fn write_ics_endpoint(data: web::Data<Arc<AppState>>, body: web::Bytes) ->
     /* --------------------------------- backup --------------------------------- */
     if Path::new(&config.calendar_path).exists() {
         let timestamp = Utc::now().format("%Y%m%d_%H%M%S");
-        let backup_path = format!("{}.{}.bak", config.calendar_path, timestamp);
+        let backup_path = calendar::backup_path(&config.calendar_path, &timestamp.to_string())
+            .unwrap_or_else(|e| format!("Failed to set up a correct backup path: {e}"));
         if let Err(e) = fs::copy(&config.calendar_path, &backup_path) {
             eprintln!("Failed to create backup: {e}");
             return HttpResponse::InternalServerError().finish();

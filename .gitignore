@@ -6,4 +6,6 @@ Cargo.lock
 .env
 
 # local calendars
-game_sessions/
+game_sessions/*
+!game_sessions/**/*.md
+!game_sessions/example-game_sessions.ics

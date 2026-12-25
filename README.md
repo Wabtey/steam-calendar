@@ -17,8 +17,9 @@ this program monitors your steam account online and create event in a local cale
 ## Quickstart
 
 - create the `.env` file at the root of the project and include your [steam api key](https://steamcommunity.com/dev/apikey)
+
   - `cp .example.env .env`
-  
+
   ```toml
   STEAM_API_KEY=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
   STEAM_USER_ID=76561197960435530 # Robin Walker
@@ -27,7 +28,7 @@ this program monitors your steam account online and create event in a local cale
   CALDAV_PASSWORD="password"
   ```
 
-- `mkdir game_sessions/` (or setup another location)
+- `mkdir game_sessions/backups/` <!-- (or setup another location in code) -->
 - `cargo run` locally run your server and query steam api
 - `ngrok http http://localhost:8080` to publish your local server using ngrok
 - append `/calendar.ics` to your ngrok url and use it do have a dynamic (change with the server) read only calendar
@@ -89,7 +90,6 @@ UID:1bfa0ce2-f886-4373-8280-0f0c60f90dd5
 END:STANDARD
 END:VTIMEZONE
 
-
 BEGIN:VEVENT
 DESCRIPTION:No achievements unlocked during this session
 DTEND:20250915T123652Z
@@ -128,7 +128,7 @@ UID:steam-hollow-knight-1757965567
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:Achievements:\n- Brotherhood: 15.7% - no description (2025-09-1
- 6 00:13:18)\n- Inspiration: 14.8% - no description (2025-09-16 00:47:20)
+6 00:13:18)\n- Inspiration: 14.8% - no description (2025-09-16 00:47:20)
 DTEND:20250915T231410Z
 DTSTAMP:20250915T231411Z
 DTSTART:20250915T214243Z
@@ -138,8 +138,7 @@ UID:steam-hollow-knight-1757972563
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:Achievements:\n- Masked: 18.7% - Acquire all Mask Shards (2025-
- 09-16 01:17:22)\n- Dark Romance: 20.2% - no description (2025-09-16 01:35:
- 31)
+09-16 01:17:22)\n- Dark Romance: 20.2% - no description (2025-09-16 01:35: 31)
 DTEND:20250916T010846Z
 DTSTAMP:20250916T010846Z
 DTSTART:20250915T231512Z
@@ -167,7 +166,7 @@ UID:steam-hollow-knight:-silksong-1758054039
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:Achievements:\n- Grey Ghost: 26.0% - no description (2025-09-1
- 7 01:29:13)
+7 01:29:13)
 DTEND:20250917T004307Z
 DTSTAMP:20250917T004307Z
 DTSTART:20250916T222817Z
@@ -204,7 +203,7 @@ UID:steam-hollow-knight:-silksong-1758127076
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:Achievements:\n- Regenerated: 13.0% - Acquire all Silk Hearts (
- 2025-09-18 01:43:33)
+2025-09-18 01:43:33)
 DTEND:20250917T235154Z
 DTSTAMP:20250917T235155Z
 DTSTART:20250917T212510Z
@@ -232,9 +231,9 @@ UID:steam-hollow-knight:-silksong-1758211237
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:Achievements:\n- Bonded: 16.0% - no description (2025-09-19 03:
- 17:09)\n- Glutton: 22.4% - Satiate the Grand Gourmand (2025-09-19 02:22:15
- )\n- Trail's End: 20.6% - Grant Shakra's wish (2025-09-19 02:03:25)\n- Sna
- red Silk: 16.4% - no description (2025-09-19 02:52:12)
+17:09)\n- Glutton: 22.4% - Satiate the Grand Gourmand (2025-09-19 02:22:15
+)\n- Trail's End: 20.6% - Grant Shakra's wish (2025-09-19 02:03:25)\n- Sna
+red Silk: 16.4% - no description (2025-09-19 02:52:12)
 DTEND:20250919T034614Z
 DTSTAMP:20250919T034615Z
 DTSTART:20250918T203159Z
@@ -253,7 +252,7 @@ UID:steam-hollow-knight:-silksong-1758255745
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:Achievements:\n- Seed: 11.5% - no description (2025-09-19 17:39
- :06)
+:06)
 DTEND:20250919T155046Z
 DTSTAMP:20250919T155047Z
 DTSTART:20250919T144526Z
@@ -263,7 +262,7 @@ UID:steam-hollow-knight:-silksong-1758293126
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:Achievements:\n- Tyrant: 12.1% - no description (2025-09-19 18:
- 54:11)
+54:11)
 DTEND:20250919T165707Z
 DTSTAMP:20250919T165708Z
 DTSTART:20250919T163400Z
@@ -273,7 +272,7 @@ UID:steam-hollow-knight:-silksong-1758299640
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:Achievements:\n- Grand Performance: 24.8% - no description (202
- 5-09-19 19:10:40)
+5-09-19 19:10:40)
 DTEND:20250919T195806Z
 DTSTAMP:20250919T195807Z
 DTSTART:20250919T165808Z
@@ -292,8 +291,8 @@ UID:steam-hollow-knight:-silksong-1758315626
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:Achievements:\n- Diva: 11.3% - no description (2025-09-20 00:14
- :58)\n- Fatal Resolve: 11.7% - no description (2025-09-20 01:32:55)\n- Rem
- embrance: 10.6% - no description (2025-09-20 00:54:27)
+:58)\n- Fatal Resolve: 11.7% - no description (2025-09-20 01:32:55)\n- Rem
+embrance: 10.6% - no description (2025-09-20 00:54:27)
 DTEND:20250920T002025Z
 DTSTAMP:20250920T002026Z
 DTSTART:20250919T220546Z
@@ -310,6 +309,7 @@ STATUS:CONFIRMED
 SUMMARY:Hollow Knight: Silksong
 UID:steam-hollow-knight:-silksong-1758457929
 END:VEVENT
+
 ```
 
 </details>

@@ -25,7 +25,7 @@ pub async fn get_session_achievement(
 
     let default_response = PlayerAchievementsResponse {
         playerstats: PlayerStats {
-            steamID: config.steam_id.to_string(),
+            steamID: config.steam_id.clone(),
             gameName: game_name.to_string(),
             achievements: vec![],
         },
@@ -34,7 +34,7 @@ pub async fn get_session_achievement(
     let achievements: PlayerAchievementsResponse =
         if let Ok(achievements_response) = reqwest::get(&achievements_url).await {
             achievements_response.json().await.unwrap_or_else(|_| {
-                eprintln!("JSON parsing error");
+                eprintln!("JSON parsing error: achievements response");
                 default_response
             })
         } else {
@@ -82,6 +82,7 @@ pub async fn get_session_achievement(
             )
         })
         .collect::<Vec<_>>()
+        // .sort()
         .join("\n");
 
     achievements
@@ -105,15 +106,14 @@ pub async fn get_achievement_percentage(
         }
         Ok(achievements_response) => {
             let achievement_percentages: GlobalAchievementPercentagesForApp =
-                match achievements_response.json().await {
-                    Ok(data) => data,
-                    Err(_) => {
-                        println!("No achievement stats available for {gameid}");
-                        GlobalAchievementPercentagesForApp {
-                            achievementpercentages: AchievementPercentages {
-                                achievements: vec![],
-                            },
-                        }
+                if let Ok(data) = achievements_response.json().await {
+                    data
+                } else {
+                    println!("No achievement stats available for {gameid}");
+                    GlobalAchievementPercentagesForApp {
+                        achievementpercentages: AchievementPercentages {
+                            achievements: vec![],
+                        },
                     }
                 };
 
@@ -122,11 +122,13 @@ pub async fn get_achievement_percentage(
                 .achievements
                 .iter()
                 .find(|achievement| achievement.name.eq(achievement_name))
-                .map(|achievement| achievement.percent.clone())
-                .unwrap_or_else(|| {
-                    eprintln!("{achievement_name} not found in {gameid}");
-                    "101.".to_string()
-                })
+                .map_or_else(
+                    || {
+                        eprintln!("{achievement_name} not found in {gameid}");
+                        "101.".to_string()
+                    },
+                    |achievement| achievement.percent.clone(),
+                )
         }
     }
 }
