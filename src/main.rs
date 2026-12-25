@@ -165,9 +165,9 @@ async fn steam_tracking_loop(app_state: Arc<AppState>) {
                     let end_of_session = currently_playing.is_some()
                         && (game_currently_played.is_none() || {
                             let past_game = currently_playing.clone().unwrap();
-                            let current_game = game_currently_played.unwrap().as_ref();
+                            let current_game = game_currently_played.unwrap();
                             // println!("past: {past_game}, current: {current_game}");
-                            let switched_game = past_game != current_game;
+                            let switched_game = past_game != *current_game;
                             skip_waiting = switched_game;
                             switched_game
                         });
